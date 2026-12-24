@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caddie: open-source desktop travel planner | Botle</title>
+  <meta name="description" content="Caddie turns travel research into an organised trip. Compare flights, stays and activities, keep a party-aware budget, day-by-day itinerary, map and packing checklist together. Open source, local-first, optional AI.">
+  <link rel="canonical" href="https://botle.in/caddie/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://botle.in/caddie/">
+  <meta property="og:title" content="Caddie: turn travel research into an organised trip">
+  <meta property="og:description" content="An open-source desktop workbench for planning trips. Compare options, track the budget, build the itinerary. Local-first, with optional AI.">
+  <meta property="og:image" content="https://botle.in/caddie/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Caddie: turn travel research into an organised trip">
+  <meta name="twitter:description" content="Open-source desktop travel planner. Compare options, track the budget, build the itinerary. Local-first, optional AI.">
+  <meta name="twitter:image" content="https://botle.in/caddie/assets/og.png">
+  <link rel="icon" type="image/png" href="assets/caddie-icon.png">
+  <link rel="apple-touch-icon" href="assets/caddie-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Caddie",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "macOS, Windows, Linux",
+    "softwareVersion": "0.4.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "url": "https://botle.in/caddie/",
+    "downloadUrl": "https://github.com/BotleApps/caddie/releases/latest",
+    "codeRepository": "https://github.com/BotleApps/caddie",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Botle", "url": "https://botle.in" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0d0b1a;
+      --bg-alt: #141127;
+      --surface: #1b1733;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f2ff;
+      --muted: #b7b2d6;
+      --faint: #8a85ad;
+      --pink: #ec4899;
+      --violet: #a855f7;
+      --amber: #fbbf77;
+      --gradient: linear-gradient(135deg, #a855f7 0%, #ec4899 55%, #fbbf77 100%);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(1120px, 100% - 40px); margin: 0 auto; }
+
+    header.top {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(13, 11, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 18px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand small { font-weight: 500; color: var(--faint); font-size: 14px; }
+    nav.links { display: flex; gap: 22px; font-size: 15px; }
+    nav.links a { text-decoration: none; color: var(--muted); }
+    nav.links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px; font-weight: 600; font-size: 16px;
+      text-decoration: none; border: 1px solid var(--border); transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--gradient); color: #170c24; border: none; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.04); color: var(--text); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+
+    .hero { padding: 80px 0 40px; text-align: center; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -40% 10% auto; height: 520px;
+      background: radial-gradient(closest-side, rgba(168, 85, 247, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .hero > .wrap { position: relative; }
+    .hero .icon { width: 96px; height: 96px; margin: 0 auto 24px; border-radius: 22px; box-shadow: 0 20px 60px rgba(236, 72, 153, 0.25); }
+    .eyebrow { display: inline-block; font-size: 14px; color: var(--amber); border: 1px solid rgba(251, 191, 119, 0.35); padding: 4px 12px; border-radius: 999px; margin-bottom: 20px; }
+    h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.02em; font-weight: 800; }
+    h1 span { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 720px; margin: 0 auto 32px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .platforms { margin-top: 16px; font-size: 14px; color: var(--faint); }
+    .platforms a { color: var(--muted); }
+    .hero-shot { margin: 48px auto 0; max-width: 1020px; border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); }
+    .caption { font-size: 13px; color: var(--faint); margin-top: 12px; }
+
+    section { padding: 72px 0; }
+    section.alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+    .section-lede { color: var(--muted); font-size: 18px; max-width: 680px; margin: 0 0 40px; }
+
+    .contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .contrast > div { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; }
+    .contrast h3 { margin: 0 0 12px; font-size: 18px; }
+    .contrast ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    .contrast li { margin: 6px 0; }
+    .contrast .good { border-color: rgba(236, 72, 153, 0.4); }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .feature .em { font-size: 26px; }
+    .feature h3 { margin: 10px 0 6px; font-size: 18px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .shot figure { margin: 0; }
+    .shot img { border-radius: 12px; border: 1px solid var(--border); }
+    .shot figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; }
+    .shot figcaption strong { color: var(--text); }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
+    .step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .step::before { counter-increment: step; content: counter(step); display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--gradient); color: #170c24; font-weight: 700; margin-bottom: 12px; }
+    .step h3 { margin: 0 0 6px; font-size: 18px; }
+    .step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .dl { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .dl h3 { margin: 0; font-size: 20px; }
+    .dl p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+    .dl .btn { width: 100%; }
+    .tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; align-self: flex-start; }
+    .tag-ok { background: rgba(34, 197, 94, 0.15); color: #86efac; }
+    .tag-warn { background: rgba(251, 191, 119, 0.15); color: var(--amber); }
+
+    .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; margin-bottom: 12px; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+    .faq details p { color: var(--muted); margin: 12px 0 0; }
+
+    .featured { text-align: center; }
+    .featured h2 { font-size: 22px; color: var(--muted); font-weight: 600; }
+    .badges { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: center; margin-top: 24px; }
+    .badges a { display: inline-block; }
+    .badges img { height: 54px; width: auto; }
+
+    footer { padding: 40px 0; border-top: 1px solid var(--border); color: var(--faint); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    footer a { color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .features, .steps, .downloads { grid-template-columns: 1fr; }
+      .contrast, .shots { grid-template-columns: 1fr; }
+      nav.links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="assets/caddie-icon.png" alt="" width="32" height="32"> Caddie <small>by Botle</small></a>
+      <nav class="links" aria-label="Page sections">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/BotleApps/caddie">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <img class="icon" src="assets/caddie-icon.png" alt="Caddie app icon" width="96" height="96">
+        <span class="eyebrow">Open source · Apache-2.0 · Free</span>
+        <h1>Turn travel research<br>into an <span>organised trip</span></h1>
+        <p class="lede">Caddie is a desktop workbench for planning trips. Compare flights, stays and activities, and keep the budget, day-by-day itinerary, map and packing checklist connected. Your trips stay on your computer, and AI is optional.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#download">Download Caddie</a>
+          <a class="btn btn-ghost" href="https://github.com/BotleApps/caddie">View source on GitHub</a>
+        </div>
+        <p class="platforms">macOS (signed &amp; notarized) · Windows · Linux · <a href="https://github.com/BotleApps/caddie/releases/latest">v0.4.0 release notes</a></p>
+        <div class="hero-shot">
+          <img src="assets/hero-demo.gif" alt="Caddie turning a single trip brief into compared stays, a live budget and a day-by-day itinerary" width="1020" height="645">
+        </div>
+        <p class="caption">Demo uses illustrative data; prices shown are not live quotes.</p>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap">
+        <h2>A plan that stays useful after the chat ends</h2>
+        <p class="section-lede">AI travel chats hand you paragraphs. You still open twenty tabs and rebuild everything in a spreadsheet. Caddie keeps every decision in one editable plan.</p>
+        <div class="contrast">
+          <div>
+            <h3>Typical AI travel chat</h3>
+            <ul>
+              <li>Paragraphs of generic suggestions</li>
+              <li>Rough cost guesses</li>
+              <li>The plan is stuck in a chat log</li>
+              <li>Hosted in the cloud, account required</li>
+            </ul>
+          </div>
+          <div class="good">
+            <h3>Caddie</h3>
+            <ul>
+              <li>Structured options with prices, ratings, dates and pros and cons</li>
+              <li>A party-aware budget that updates with every choice</li>
+              <li>An itinerary, map and checklist you can keep editing</li>
+              <li>Local SQLite storage; use your own AI, or none at all</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Everything for the trip, in one workspace</h2>
+        <p class="section-lede">A trip has stops. Each stop or journey leg has needs. Each need has options you compare and choose. Everything else follows from your choices.</p>
+        <div class="features">
+          <div class="feature"><div class="em" aria-hidden="true">⚖️</div><h3>Compare options</h3><p>Weigh flights, stays and activities side by side, scored by the priorities you set.</p></div>
+          <div class="feature"><div class="em" aria-hidden="true">💸</div><h3>Party-aware budget</h3><p>Adults, children, infants and seniors priced correctly, with a live package total and per-person cost.</p></div>
+          <div class="feature"><div class="em" aria-hidden="true">🗓️</div><h3>Itinerary &amp; map</h3><p>A timed day-by-day schedule and a route map built from the options you picked.</p></div>
+          <div class="feature"><div class="em" aria-hidden="true">🎒</div><h3>Prepare &amp; export</h3><p>A trip brief, packing checklist and one-click PDF to take with you.</p></div>
+          <div class="feature"><div class="em" aria-hidden="true">🤖</div><h3>Optional AI</h3><p>Connect Gemini, Claude, OpenAI-compatible or local models such as Ollama, or plan by hand in Classic mode.</p></div>
+          <div class="feature"><div class="em" aria-hidden="true">🔒</div><h3>Local-first</h3><p>Trips are stored in SQLite on your computer. No Caddie account. You make the bookings.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <div class="wrap">
+        <h2>See it</h2>
+        <p class="section-lede">Screenshots from the desktop app with illustrative demo data.</p>
+        <div class="shots">
+          <div class="shot"><figure><img src="assets/compare.jpg" alt="Comparing three stays side by side with scores and prices" width="1680" height="1050" loading="lazy"><figcaption><strong>Compare.</strong> Stays, flights and activities scored against your priorities.</figcaption></figure></div>
+          <div class="shot"><figure><img src="assets/budget.jpg" alt="Budget view with package total and per-person costs" width="1680" height="1050" loading="lazy"><figcaption><strong>Budget.</strong> Package total and per-person costs update with every pick.</figcaption></figure></div>
+          <div class="shot"><figure><img src="assets/itinerary.jpg" alt="Day-by-day itinerary with timed activities" width="1680" height="1050" loading="lazy"><figcaption><strong>Itinerary.</strong> A timed plan for each day of the trip.</figcaption></figure></div>
+          <div class="shot"><figure><img src="assets/prepare.jpg" alt="Prepare tab with trip brief and packing checklist" width="1680" height="1050" loading="lazy"><figcaption><strong>Prepare.</strong> Trip brief, packing checklist and PDF export.</figcaption></figure></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <p class="section-lede">Three steps from a rough idea to a plan you can travel with.</p>
+        <div class="steps">
+          <div class="step"><h3>Describe the trip</h3><p>Type a brief like "a week in Goa for two adults and a child", or add stops yourself.</p></div>
+          <div class="step"><h3>Research and choose</h3><p>Let the assistant research in the built-in browser, or add options by hand. Pick what fits.</p></div>
+          <div class="step"><h3>Travel with the plan</h3><p>Budget, itinerary, map and checklist are ready. Export a PDF and book on your terms.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="alt">
+      <div class="wrap">
+        <h2>Download Caddie 0.4.0</h2>
+        <p class="section-lede">Free and open source. Hosted AI providers may charge for their own API usage; Classic mode and local models need no key.</p>
+        <div class="downloads">
+          <div class="dl">
+            <span class="tag tag-ok">Tested · signed &amp; notarized</span>
+            <h3>macOS</h3>
+            <p>Apple Silicon and Intel builds, signed with a Developer ID and notarized by Apple.</p>
+            <a class="btn btn-primary" href="https://github.com/BotleApps/caddie/releases/download/v0.4.0/Caddie-0.4.0-arm64.dmg">Apple Silicon (.dmg)</a>
+            <a class="btn btn-ghost" href="https://github.com/BotleApps/caddie/releases/download/v0.4.0/Caddie-0.4.0.dmg">Intel (.dmg)</a>
+          </div>
+          <div class="dl">
+            <span class="tag tag-warn">Early build · unsigned</span>
+            <h3>Windows</h3>
+            <p>Built by CI. Windows may show a "protected your PC" prompt the first time you run it.</p>
+            <a class="btn btn-ghost" href="https://github.com/BotleApps/caddie/releases/download/v0.4.0/Caddie.Setup.0.4.0.exe">Windows installer (.exe)</a>
+          </div>
+          <div class="dl">
+            <span class="tag tag-warn">Early build</span>
+            <h3>Linux</h3>
+            <p>Built by CI as an AppImage. Make it executable, then run it.</p>
+            <a class="btn btn-ghost" href="https://github.com/BotleApps/caddie/releases/download/v0.4.0/Caddie-0.4.0.AppImage">Linux (.AppImage)</a>
+          </div>
+        </div>
+        <p class="caption">Prefer to build it yourself? <a href="https://github.com/BotleApps/caddie#readme">Run from source</a> with Node.js and npm.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <details><summary>Is Caddie free?</summary><p>Yes. Caddie is open source under the Apache-2.0 licence and free to download. If you connect a hosted AI provider, that provider may charge for API usage. Classic mode and local models such as Ollama need no paid key.</p></details>
+        <details><summary>Do I need AI to use it?</summary><p>No. Classic mode gives you the same trips, options, budget and itinerary with forms and boards, without any AI provider.</p></details>
+        <details><summary>Where is my data stored?</summary><p>Trips are stored locally in SQLite on your computer, and there is no Caddie account. Hosted AI requests send relevant plan context to the provider you choose, and research, maps and geocoding use network services.</p></details>
+        <details><summary>Does Caddie book trips for me?</summary><p>No. Caddie helps you research and organise the decisions. You make the bookings yourself.</p></details>
+        <details><summary>Which platforms are supported?</summary><p>Caddie is tested on macOS, where builds are signed and notarized. Windows and Linux builds are produced by CI and are less tested; please report anything that breaks.</p></details>
+        <details><summary>How can I give feedback?</summary><p>Open an issue on <a href="https://github.com/BotleApps/caddie/issues">GitHub</a> or email <a href="mailto:botleapps@gmail.com">botleapps@gmail.com</a>. Feedback on first-run setup is especially welcome.</p></details>
+      </div>
+    </section>
+
+    <section class="featured alt" aria-labelledby="featured-title">
+      <div class="wrap">
+        <h2 id="featured-title">Launching on</h2>
+        <div class="badges">
+          <a href="https://smollaunch.com" target="_blank" rel="noopener">
+            <img src="https://smollaunch.com/badges/featured.svg" alt="Caddie — Featured on Smol Launch" loading="lazy" width="250" height="60" />
+          </a>
+          <a href="https://tinylaunch.com" target="_blank" rel="noopener">
+            <img src="https://tinylaunch.com/tinylaunch_badge_launching_soon.svg" alt="TinyLaunch Badge" style="width:202px; height:auto;" />
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 <a href="https://botle.in">Botle</a>. Caddie is open source under Apache-2.0.</span>
+      <span><a href="https://github.com/BotleApps/caddie">GitHub</a> · <a href="https://github.com/BotleApps/caddie/issues">Report an issue</a> · <a href="../privacy.html">Privacy</a></span>
+    </div>
+  </footer>
+</body>
+</html>
